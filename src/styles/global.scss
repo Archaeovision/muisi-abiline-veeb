@@ -184,6 +184,34 @@ blockquote p+p {
 
 .md-main {
   padding-bottom: clamp(40px, 6vw, 80px);
+
+  table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  th,
+  td {
+    border: 1px solid rgba(33, 37, 41, 0.35);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--yellow);
+    border-bottom: 2px solid var(--dark);
+    font-weight: 700;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: rgba(33, 37, 41, 0.04);
+  }
 }
 
 .post-meta-row {
