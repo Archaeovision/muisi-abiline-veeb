@@ -3,7 +3,7 @@ layout: ../layouts/MdPage.astro
 title: Privacy Policy
 ---
 
-*Effective from: 23.09.2026*
+*Effective from: 30.11.2026*
 
 *[Loe seda lehte eesti keeles](/privaatsus)*
 
@@ -19,7 +19,9 @@ Tallinn, Estonia ("we", "us"). For questions, contact:
 | Data | Source | Where it goes |
 |---|---|---|
 | MuIS user ID and institution (museum) ID | Derived from MuIS's own login token, read from the MuIS page open in the browser | Our server (EU-based) |
-| Item record data and representative image (only when using the AI description feature) | MuIS's own database, already shown to the user in MuIS | The AI provider the user selected (Google Gemini or Anthropic Claude), using the user's own API key |
+| Item record data and representative image (only when using the AI description feature) | MuIS's own database, already shown to the user in MuIS | The AI provider the user selected (Google Gemini, Anthropic Claude, Mistral AI or OpenAI ChatGPT), using the user's own API key. Items that are copyright protected or not public are never sent to AI |
+| MuIS item ID (only when using the Ajapaik check) | MuIS's own database | The public Ajapaik.ee service, to find photos linked to the item |
+| Cache (thumbnails, collection and vocabulary lists, Ajapaik check results) | Data read from MuIS and Ajapaik | Nowhere — stored only in the user's own browser and can be cleared in Settings |
 | Printer settings (IP address, label templates) | Entered by the user | Nowhere — stored only in the user's own browser; we never see it |
 
 We do not collect or store browsing history, passwords, or any MuIS login
@@ -36,12 +38,27 @@ Data is not used for advertising, profiling, or marketing purposes.
 ## 4. Who we share data with
 
 - **Our own server** — for session and license data.
-- **AI provider** (Google Gemini or Anthropic Claude) — only if the user has
-  enabled the AI description feature and entered their own API key. Data goes
-  directly from the user's browser to the selected provider; our server never
-  sees that traffic. The relevant provider's own privacy policy applies:
+- **AI provider** (Google Gemini, Anthropic Claude, Mistral AI or OpenAI
+  ChatGPT) — only if the user has enabled the AI description feature and
+  entered their own API key. Data goes directly from the user's browser to the
+  selected provider; our server never sees that traffic.
+  - **Mistral AI** requests are sent to Mistral's European endpoint
+    (`api.eu.mistral.ai`), which processes requests in data centers in EU and
+    EFTA countries.
+  - **Google, Anthropic and OpenAI** may process requests outside the EU
+    (e.g. in the United States), under the provider's own terms.
+  - When extended search is used, the AI provider runs a web search about the
+    item.
+
+  The relevant provider's own privacy policy applies:
   [Google](https://policies.google.com/privacy) ·
-  [Anthropic](https://www.anthropic.com/legal/privacy).
+  [Anthropic](https://www.anthropic.com/legal/privacy) ·
+  [Mistral AI](https://legal.mistral.ai/terms/privacy-policy) ·
+  [OpenAI](https://openai.com/policies/privacy-policy/).
+- **Ajapaik.ee** — when the Ajapaik check is used, the MuIS item ID is sent to
+  the public Ajapaik service. No personal data about the user is sent.
+- **OpenStreetMap** — when a map is shown, map tiles are loaded from the
+  OpenStreetMap servers, which see the user's IP address.
 
 We do not sell or share user data with any third party for advertising or any
 purpose not described above.
