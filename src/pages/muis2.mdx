@@ -6,87 +6,34 @@ import Figure from "../components/Figure.astro";
 import demoImg from "../assets/ma-2-tekstigeneraator.png";
 import asukohapuuImg from "../assets/ma-asukohapuu.png";
 
-Nüüd siis lõpuks avalik MuISi abilise versioon, mis töötab MuIS2-ga.
+Nüüd siis lõpuks avalik MuISi abilise versiooni, mis töötab MuIS2-ga.
 
-Vana versioon põimus MuISi enda koodiga — otsis nuppe, täitis vorme, lootis, et MuIS oma lehekülge ei muuda. See oli habras. Iga MuISi uuendusega tuli midagi parandada. Ja ole mureta: nii kaua kui MuIS 1 on kasutusel, hoiame seda versiooni elus.
+Vana versioon põimus MuISi enda koodiga — otsis nuppe, täitis vorme, lootis et MuIS oma lehekülge ei muuda. See oli habras. Iga MuISi uuendusega tuli midagi parandada. Ja ole mureta, nii kaua kui MuIS 1 on kasutses hoiame seda versiooni elus.
 
-Uus versioon töötab teisiti: avab **Chrome'i külgpaneeli**, räägib otse MuIS2 API-ga ja ei nuusi lehe koodist andmeid. Stabiilsem, kiirem ja võimalusterohkem.
+Uus versioon töötab teisiti: avab **Chrome'i külgpaneeli**, räägib otse MuIS2 API-ga ja ei nuusi lehe koodist andmeid. Stabiilsem, kiirem ja võimalusterohkem. 
+
+Mis uut:
+
+- **Külgpaneel** — eraldiseisev tööruum, ei jää lehe alla kaduma
+- **Asukohapuu** — sirvi asukohtade hierarhiat, otsi korraga mitme asukoha esemeid, prindi asukohasildid
+- **Kirjelduse abiline** — genereeri museaali eestikeelne kirjeldus teksigenaraatori abil esinduspildi ja olemasoleva kirjelduse põhjal, kopeeri MuISi. Vajab oma Gemini või Claude API võtit.
+- **Autentimine** — laiendus loeb MuIS2 sessiooni ise, ei pea eraldi sisse logima
+- **Sülemid** — MuIS2-s puudub sülemi võimalus, seetõttu lõime selle ise.
+- **Siltide printimine** — esemetele saab prindida siltide identsifitseerimiseks.
 
 > Lae alla [Chrome'i veebipoe kaudu](https://chromewebstore.google.com/detail/muisi-abiline/kleelekglmpmkkaiahgabjfgbplncncg).
 
-## Mida abiline teeb
-
-- **Külgpaneel** — eraldiseisev tööruum, ei jää lehe alla kaduma.
-- **Autentimine** — laiendus loeb MuIS2 sessiooni ise, eraldi sisse logima ei pea.
-- **Otsing** — otsi museaale numbri, asukoha või dokumendi järgi.
-- **Galerii** — sirvi kogusid ja alamkogusid piltidena, otsi nimetuse ja olemuse järgi.
-- **Duplikaatide otsing** — leia kogust sama pildiga kirjed.
-- **Kirjelduse abiline** — koosta museaalile eestikeelne kirjeldus AI abil, valides nelja teenuse vahel.
-- **Ajapaik** — vaata, kas fotol on Ajapaigas kordusfotosid ja asukoht kaardil.
-- **Asukohapuu** — sirvi asukohtade hierarhiat, otsi korraga mitme asukoha esemeid, prindi asukohasildid.
-- **Sülemid** — MuIS2-s sülemi võimalust pole, seetõttu lõime selle ise.
-- **Siltide printimine** — prindi esemetele ja asukohtadele silte (ZPL-printerid).
-
-<Figure
-      src={demoImg}
-      alt="MuISi abilise külgpaneel, kus on näha Sülem ja tekstigeneraator"
-      caption="MuISi abilise külgpaneel, kus on näha Sülem ja tekstigeneraator"
+<Figure 
+      src={demoImg} 
+      alt="MuISi abilise külgpaneel, kus on näha Sülem ja tekstiteneraator" 
+      caption="MuISi abilise külgpaneel, kus on näha Sülem ja tekstiteneraator"
       sizes="(max-width: 1000px) 100vw, 300px"
+
   />
-
-## Galerii
-
-Galerii näitab kogu või alamkogu museaale pildivõrgustikuna. Otsida saab nimetuse ja olemuse järgi, kogu valik pole kohustuslik. Pildil klõpsates avaneb kirje suurelt koos kõigi kujutistega, AI kirjelduse nupu ja lingiga MuISi.
-
-Nähtud pisipildid jäävad brauseri vahemällu, nii et sama galerii avaneb järgmisel korral kohe. Vahemälu suurust saab Seadetes muuta või selle tühjendada.
-
-{/* PILT: Galerii pildivõrgustik + üks avatud kirje (suur pilt, AI nupp). Fail: src/assets/ma-galerii.png */}
-
-## Duplikaatide otsing
-
-Duplikaatide otsing on tasuline lisateenus. See vaatab läbi kõik valitud kogu pildid ja rühmitab need, mis näevad välja ühesugused — ka siis, kui sama pilt on üles laetud eri suuruse või kvaliteediga. Tundlikkust saab valida kolmest astmest.
-
-Suurte kogude jaoks on otsing tehtud katkestatavaks:
-
-- **Töö ei lähe kaduma.** Iga pildi kohta arvutatud tulemus salvestatakse. Kui paneel suletakse või otsing katkestatakse, saab hiljem **Jätka** nupuga jätkata sealt, kus pooleli jäi.
-- **Kordusotsing on kiire.** Juba vaadatud pilte uuesti ei laadita. Viimase tulemuse saab avada kohe, ilma uuesti otsimata.
-- **Olek on näha kõikjal.** Otsingu ajal võib paneelis teisi vahelehti kasutada ja MuISis edasi töötada, edenemine on näha paneeli ülaosas.
-
-Duplikaatide otsing ei kasuta AI-d. Sama pildi ümberlõigatud või suumitud versioone see ei leia.
-
-{/* PILT: Duplikaatide otsingu tulemus (rühmad, lävi). Fail: src/assets/ma-duplikaadid.png */}
-
-## Kirjelduse abiline (AI)
-
-Kirjelduse abiline on tasuline lisateenus. Abiline koostab museaali esinduspildi ja MuISi andmete põhjal lühikese eestikeelse kirjelduse, mille saab kopeerida või saata otse avatud MuISi kirje kirjeldusväljale. Salvestab MuIS alles siis, kui ise **Salvesta** vajutad.
-
-- **Neli AI-teenust:** Google Gemini, Anthropic Claude, Mistral AI ja OpenAI ChatGPT. Iga teenuse jaoks on vaja oma API-võtit, mille saab sisestada Seadetes.
-- **Mistral** saadab päringud Mistrali Euroopa serverisse, nii et neid töödeldakse EL-is.
-- **Teenuse ja mudeli** saab valida ka otse AI vaates, iga kirjelduse jaoks eraldi.
-- **Laiendatud otsing** otsib veebist kujutatu kohta lisateavet ja näitab allikaid. (Mistralil seda veel pole.)
-- **Oma täpsustused:** Seadetes saab lisada juhiseid, mida AI arvestab, näiteks kirjelduse pikkuse või stiili kohta.
-- **Kirjeldused jäävad alles.** Uus kirjeldus lisandub vanade kõrvale, kõigil on kuupäev ja mudel.
-- **Kasutusõigused:** autoriõigusega kaitstud ja mitteavalikke museaale AI-le ei saadeta, kasutaja näeb selle kohta teadet.
-
-{/* PILT: AI vaade — teenuse ja mudeli valik, "Laiendatud otsing" linnuke, genereeritud kirjeldus. Fail: src/assets/ma-ai-vaade.png */}
-
-## Ajapaik
-
-Kui Seadetes on Ajapaik sisse lülitatud, kontrollib abiline otsingutulemuste kohta, kas foto on ka [Ajapaigas](https://ajapaik.ee). Leitud vaste korral saab vaadata kordusfotosid ja pildistamise kohta kaardil. Kontrolli tulemus jäetakse meelde, nii et sama museaali kohta uuesti ei päri.
-
-{/* PILT: Ajapaiga vaade — originaal, kordusfotod, kaart. Fail: src/assets/ma-ajapaik.png */}
-
-## Asukohapuu
-
-<Figure
-      src={asukohapuuImg}
-      alt="Asukohapuu vaade"
+<br />
+  <Figure 
+      src={asukohapuuImg} 
+      alt="Asukohapuu vaade" 
       caption="Asukohapuu vaade"
       sizes="(max-width: 1000px) 100vw, 300px">
   </Figure>
-
-## Seaded
-
-Seadetes saab valida AI-teenuse ja mudeli, lisada oma täpsustused, lülitada sisse Ajapaiga, seadistada printerid ning hallata salvestatud andmeid: pisipiltide vahemälu, kogude ja sõnastike nimekirju ning duplikaatide otsingu andmeid. Kõik need andmed on ainult sinu brauseris. Vaata ka [privaatsuspoliitikat](/privaatsus).
-
-{/* PILT (valikuline): Seaded — AI jaotis ja salvestatud andmed. Fail: src/assets/ma-seaded.png */}
