@@ -9,7 +9,7 @@ import maMargend from "../assets/ma_margend__resize_1024_2C683_ssl_1.jpg";
 import maPrinterr from "../assets/ma_printerr__resize_1024_2C683_ssl_1.jpg";
 import maEx from "../assets/ma-ex__resize_396_2C389_ssl_1.png";
 
-const latestVersion = "2.0";
+const latestVersion = "2.4";
 ---
 
 <BaseLayout>
@@ -20,19 +20,22 @@ const latestVersion = "2.0";
           <h1>Märgistamislahendus Muuseumide Infosüsteemile</h1>
 
           <p class="lead-xl">
-            <strong>MuISi abiline</strong> võimaldab printida sildid otse MuISi keskkonnast
-            sildiprinterisse ilma muud tarkvara kasutamata.
+            <strong>MuISi abiline</strong> võimaldab printida sildid otse MuISi
+            keskkonnast sildiprinterisse ilma muud tarkvara kasutamata.
           </p>
           <p class="lead-xl">
             Prindi üks või tuhat silti, aega kulub selleks paari hiirekliki
             jagu.
           </p>
           <div class="version-card">
-            <span class="version-card__label">MuIS2 tugi</span>
-            <!--<span class="version-card__value">{latestVersion}</span> -->
-            <span class="version-card__meta"
-              ><a href="/kirjutised/v2_0">Tutvu täiesti uue MuISi abilisega MuIS2 jaoks</a></span
-            >
+            <!--<span class="version-card__label">Versioon 2.4</span> -->
+            <span class="version-card__value">Versioon {latestVersion}</span>
+            <span class="version-card__meta">
+              <a href="/kirjutised/v2_4">
+                Duplikaatide otsing, ChatGPT ja Mistral'i tugi ja teised
+                uuendused
+              </a>
+            </span>
           </div>
         </div>
         <div class="hero-media">
@@ -51,21 +54,21 @@ const latestVersion = "2.0";
 
           <h3>Veebibrauseri laiendus</h3>
           <p>
-            <strong>MuISi abiline</strong> on <i>Chrome</i> ja <i>Firefoxi</i> veebibrauseri
-            laiendus, mis lisab MuISi erinevatesse vaadetesse ribakoodi järgi otsimise
-            ning märgiste printimise võimaluse.
+            <strong>MuISi abiline</strong> on <i>Chrome</i> ja <i>Firefoxi</i>{" "}
+            veebibrauseri laiendus, mis lisab MuISi erinevatesse vaadetesse
+            ribakoodi järgi otsimise ning märgiste printimise võimaluse.
           </p>
 
           <h3>Kiiremad otsingud</h3>
           <p>
-            <strong>MuISi abiline</strong> lisab MuISi keskkonda juurde otsingukasti,
-            mille kaudu on võimalik leida museaal kasutades MuISi identifitseerimisnumbrit
-            (ID). Skaneerides ribakoodi, täitub lahter automaatselt ning tulemus on
-            leitud.
+            <strong>MuISi abiline</strong> lisab MuISi keskkonda juurde
+            otsingukasti, mille kaudu on võimalik leida museaal kasutades MuISi
+            identifitseerimisnumbrit (ID). Skaneerides ribakoodi, täitub lahter
+            automaatselt ning tulemus on leitud.
           </p>
           <p>
-            <strong>MuISi abilisega</strong> jõuti ühe tunni jooksul kontrollida 20%
-            rohkem museaale kui traditsioonilisel viisil.
+            <strong>MuISi abilisega</strong> jõuti ühe tunni jooksul kontrollida
+            20% rohkem museaale kui traditsioonilisel viisil.
           </p>
           <Figure
             src={ex1}
@@ -76,8 +79,9 @@ const latestVersion = "2.0";
 
           <h3>Märgise printimine</h3>
           <p>
-            Sülemivaatesse lisab <strong>MuISi abiline</strong> nupud printimiseks
-            ning sülemi alla laadimiseks tabel-kujul (CSV) koos museaali ID-ga.
+            Sülemivaatesse lisab <strong>MuISi abiline</strong> nupud
+            printimiseks ning sülemi alla laadimiseks tabel-kujul (CSV) koos
+            museaali ID-ga.
           </p>
 
           <figure>
@@ -97,7 +101,8 @@ const latestVersion = "2.0";
             <div>
               <h4 class="heading-border">Märgised</h4>
               <p>
-                <strong>MuISi abiline</strong> toetab hetkel kahes mõõdus märgiseid:
+                <strong>MuISi abiline</strong> toetab hetkel kahes mõõdus
+                märgiseid:
               </p>
               <ul>
                 <li>
@@ -110,8 +115,8 @@ const latestVersion = "2.0";
             <div>
               <h4 class="heading-border">Printer</h4>
               <p>
-                Lahendus on kohandatud <strong>Brady BBP12</strong> printerile, mille
-                kasutamiseks piisab veebibrauserist.
+                Lahendus on kohandatud <strong>Brady BBP12</strong> printerile,
+                mille kasutamiseks piisab veebibrauserist.
               </p>
             </div>
           </div>
@@ -199,14 +204,18 @@ const latestVersion = "2.0";
           <table class="price-table">
             <tbody>
               <tr>
-                <td><strong>Kasutajaid</strong></td>
+                <td>
+                  <strong>Kasutajaid</strong>
+                </td>
                 <td class="center">1-2</td>
                 <td class="center">3-5</td>
                 <td class="center">6-10</td>
                 <td class="center">11+</td>
               </tr>
               <tr>
-                <td><strong>Aastamaks (ilma KM)</strong></td>
+                <td>
+                  <strong>Aastamaks (ilma KM)</strong>
+                </td>
                 <td class="center">552 EUR</td>
                 <td class="center">839 EUR</td>
                 <td class="center">1242 EUR</td>
@@ -228,15 +237,16 @@ const latestVersion = "2.0";
             <div class="spacer"></div>
             <h3>Lae alla Chrome&#8217;i veebipoest</h3>
             <p>
-              Saad <strong>MuISi abilise versioonid MuIS1 ja MuIS2</strong> jaoks
-              alla laadida
-              <a
-                href="https://chrome.google.com/webstore/detail/muisi-abiline/kladebffgahpoofehamjiobhbofeeoem"
-                >Chrome&#8217;i veebipoest</a
-              > ja <a
-                href="https://addons.mozilla.org/en-US/firefox/addon/muisi-abiline/"
-                >Mozilla Add-ons lehelt</a
-              >.
+              Saad <strong>MuISi abilise versioonid MuIS1 ja MuIS2</strong>{" "}
+              jaoks alla laadida
+              <a href="https://chromewebstore.google.com/search/MuISi%20abiline">
+                Chrome&#8217;i veebipoest
+              </a>{" "}
+              ja{" "}
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/muisi-abiline/">
+                Mozilla Add-ons lehelt
+              </a>
+              .
             </p>
             <p>
               Laienduse kasutamine eeldab ribakoodlilugeja ja ribakoodiga
@@ -261,14 +271,14 @@ const latestVersion = "2.0";
           <h3>Konsultatsioon</h3>
           <p>
             Vaatame läbi teie praegused tööprotsessid sh märgised ja
-            digimisvajadused ning leiame ühiselt lahenduse, kuidas <strong
-              >MuISi abiline</strong
-            > saab seda täiendada.
+            digimisvajadused ning leiame ühiselt lahenduse, kuidas{" "}
+            <strong>MuISi abiline</strong> saab seda täiendada.
           </p>
           <h3>Seadmete rent</h3>
           <p>
-            Printeri soetamine ei ole <strong>MuISi abilise</strong> kasutamise eelduseks.
-            Rendime printeri ja vajalikud tarvikud teile sobilikuks ajaperjoodiks.
+            Printeri soetamine ei ole <strong>MuISi abilise</strong> kasutamise
+            eelduseks. Rendime printeri ja vajalikud tarvikud teile sobilikuks
+            ajaperjoodiks.
           </p>
         </div>
       </div>
@@ -281,16 +291,17 @@ const latestVersion = "2.0";
     <h3 id="notes">Täpsustused ja viited</h3>
     <ul>
       <li>
-        <strong>MuISi abiline</strong> toimib Chromiumi põhistes ing Firefox veebibrauserites
-        (näiteks Google Chrome).
+        <strong>MuISi abiline</strong> toimib Chromiumi põhistes ing Firefox
+        veebibrauserites (näiteks Google Chrome).
         <br />
-        <a
-          href="https://chrome.google.com/webstore/detail/muisi-abiline/kladebffgahpoofehamjiobhbofeeoem"
-          >Lae alla Chrome&#8217; veebipoest</a
-        > või <a
-          href="https://addons.mozilla.org/en-US/firefox/addon/muisi-abiline/"
-          >Mozilla Add-ons lehelt</a
-        >.
+        <a href="https://chromewebstore.google.com/search/MuISi%20abiline">
+          Lae alla Chrome&#8217; veebipoest
+        </a>{" "}
+        või{" "}
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/muisi-abiline/">
+          Mozilla Add-ons lehelt
+        </a>
+        .
       </li>
       <li>
         <strong>MuISi abiline</strong> võimaldab otsida ainult avalikke museaale
@@ -300,14 +311,13 @@ const latestVersion = "2.0";
         museaalide märgistamist ning leiti ribakood olevat selleks parim viis
       </li>
       <li>
-        <a href="https://support.archaeovision.eu/help/et/1-muisi-abiline"
-          ><strong>MuISi abilise</strong> juhendid</a
-        >
+        <a href="https://support.archaeovision.eu/help/et/1-muisi-abiline">
+          <strong>MuISi abilise</strong> juhendid
+        </a>
       </li>
       <li>
-        <strong>MuISi abiline</strong> on <a href="/muis2"
-          >ühtesobiv MuIS 2.0-ga</a
-        >
+        <strong>MuISi abiline</strong> on{" "}
+        <a href="/muis2">ühtesobiv MuIS 2.0-ga</a>
       </li>
     </ul>
   </div>

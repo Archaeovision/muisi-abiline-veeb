@@ -4,36 +4,33 @@ title: MuISi abiline MuIS2-le
 ---
 import Figure from "../components/Figure.astro";
 import demoImg from "../assets/ma-2-tekstigeneraator.png";
-import asukohapuuImg from "../assets/ma-asukohapuu.png";
 
-Nüüd siis lõpuks avalik MuISi abilise versiooni, mis töötab MuIS2-ga.
+## Mis see on?
 
-Vana versioon põimus MuISi enda koodiga — otsis nuppe, täitis vorme, lootis et MuIS oma lehekülge ei muuda. See oli habras. Iga MuISi uuendusega tuli midagi parandada. Ja ole mureta, nii kaua kui MuIS 1 on kasutses hoiame seda versiooni elus.
+MuISi abiline täiendab MuIS2 funktsionaalsust. See avaneb **Chrome'i külgpaneelis** ja suhtleb otse MuIS2 API-ga. Peamine eesmärk on ribakoodide printimine museaalidele ja asukohtadele ja kiirendada igapäevased toimingud. 
 
-Uus versioon töötab teisiti: avab **Chrome'i külgpaneeli**, räägib otse MuIS2 API-ga ja ei nuusi lehe koodist andmeid. Stabiilsem, kiirem ja võimalusterohkem. 
+## Kuidas kaks versiooni erinevad?
 
-Mis uut:
+Algse MuISi jaoks tehtud abiline on põimitud MuISi enda kasutajaliidesesse: laiendus otsib lehelt nuppe ja täidab vorme, st kõik toimingud tuginevad olemasolevale kasutajaliidesele. Selline lahendus on habras ja iga MuISi uuendus võib selle rivist välja viia. MuIS 1 abilist me veel pensionile ei saada: hoiame seda töös, kuni seda vaja on.
 
-- **Külgpaneel** — eraldiseisev tööruum, ei jää lehe alla kaduma
-- **Asukohapuu** — sirvi asukohtade hierarhiat, otsi korraga mitme asukoha esemeid, prindi asukohasildid
-- **Kirjelduse abiline** — genereeri museaali eestikeelne kirjeldus teksigenaraatori abil esinduspildi ja olemasoleva kirjelduse põhjal, kopeeri MuISi. Vajab oma Gemini või Claude API võtit.
-- **Autentimine** — laiendus loeb MuIS2 sessiooni ise, ei pea eraldi sisse logima
-- **Sülemid** — MuIS2-s puudub sülemi võimalus, seetõttu lõime selle ise.
-- **Siltide printimine** — esemetele saab prindida siltide identsifitseerimiseks.
+Uus versioon töötab teisiti. See suhtleb otse MuIS2 API-ga ega korja andmeid lehe koodist. Tulemus on stabiilsem, kiirem ja mitmekülgsem.
 
-> Lae alla [Chrome'i veebipoe kaudu](https://chromewebstore.google.com/detail/muisi-abiline/kleelekglmpmkkaiahgabjfgbplncncg).
+> Laadi laiendus alla [Chrome'i veebipoest](https://chromewebstore.google.com/detail/muisi-abiline/kleelekglmpmkkaiahgabjfgbplncncg).
 
-<Figure 
-      src={demoImg} 
-      alt="MuISi abilise külgpaneel, kus on näha Sülem ja tekstiteneraator" 
-      caption="MuISi abilise külgpaneel, kus on näha Sülem ja tekstiteneraator"
-      sizes="(max-width: 1000px) 100vw, 300px"
+## Mida abiline teeb, mida MuIS2 veel ei tee?
 
+- **Galerii** – sirvi kogusid ja alamkogusid piltidena ning otsi nimetuse ja olemuse järgi.
+- **Duplikaatide otsing** – leia kogust kirjed, millel on sama pilt.
+- **Kirjelduse abiline** – koosta tehisintellekti (AI) abil museaalile eestikeelne kirjeldus; teenuse saab valida nelja hulgast.
+- **Ajapaik** – vaata, kas Ajapaigas on fotole tehtud kordusfotosid ja kus foto kaardil asub.
+- **Asukohapuu** – sirvi asukohtade hierarhiat, otsi esemeid mitmest asukohast korraga ja prindi asukohasilte.
+- **Sülemid** – MuIS2-s sülemeid ei ole, seepärast lisasime selle võimaluse ise.
+- **Siltide printimine** – prindi esemete ja asukohtade silte (ZPL-printeritega).
+
+<Figure
+      src={demoImg}
+      alt="MuISi abilise külgpaneel, kus on näha sülem ja tekstigeneraator"
+      caption="MuISi abilise külgpaneel, kus on näha sülem ja tekstigeneraator"
+      sizes="(max-width: 1000px) 100vw, 1000px"
   />
-<br />
-  <Figure 
-      src={asukohapuuImg} 
-      alt="Asukohapuu vaade" 
-      caption="Asukohapuu vaade"
-      sizes="(max-width: 1000px) 100vw, 300px">
-  </Figure>
+

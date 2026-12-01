@@ -1,0 +1,44 @@
+---
+layout: ../../layouts/Kirjutised.astro
+title: Versioon 2.4
+author: Hembo
+description: Duplikaatide otsing, ChatGPT ja Mistral'i tugi ja teised uuendused
+pubDate: 2026-12-01
+cover: ma-2-tekstigeneraator.png
+---
+import Figure from "../../components/Figure.astro";
+
+Täna sai välja MuISi abilise versioon 2.4. Sel korral lisandus galerii, duplikaatide otsing ja Ajapaiga sidumine, lisaks sai kirjelduse abiline palju juurde. 
+
+## Mis on uut
+### Galerii
+Uues vahelehes Galerii saab kogusid ja alamkogusid sirvida piltidena. Otsida saab nimetuse ja olemuse järgi ning kogu valimine ei ole kohustuslik. Pildil klõpsates avaneb kirje suuremalt koos kõigi kujutistega. Sealt saab kohe koostada AI kirjelduse või avada kirje MuISis. Piltide laadimise kiirus sõltub MuISi digihoidlast. Juba laetud pisipildid jäävad brauserimällu meelde, nii et kui avad sama galerii uuesti, on pildid kohe ees ja MuISist neid uuesti ei küsita.
+
+### Duplikaatide otsing
+Duplikaatide otsing leiab kogust kirjed, millel on sama pilt. See võrdleb kogu valiku kõigi kirjete pisipilte ja rühmitab sarnased kokku. Leitakse ka sama pilt teises suuruses või kvaliteedis, kuid mitte ümber lõigatud ega suumitud pilti.
+- Suure kogu läbivaatamine võtab aega. Kui otsing katkeb, jätkub see järgmisel korral sealt, kus pooleli jäi.
+- Otsingu ajal võid töötada teistes vahelehtedes. Edenemist näitab märk Galerii vahelehel. Hoia külgpaneel lahti, sest paneeli sulgemine peatab otsingu.
+- Viimase tulemuse saab hiljem kohe uuesti avada, ilma kogu uuesti läbi vaatamata.
+- Duplikaatide otsing ei kasuta tehisintellekti!
+- Duplikaatide otsing toimib teenusega liitunud klientidel.
+
+### Ajapaik
+Abiline näitab nüüd, kas foto on olemas ka Ajapaigas. Kui vaste leitakse, näed otse külgpaneelis Ajapaika tehtud kordusfotosid ja kaarti, kus foto tehti. Selle sisse lülitamiseks ava Seaded → Ajapaik.
+
+### Kirjelduse abiline
+Kirjelduse koostamiseks saab nüüd valida nelja AI teenuse vahel: Google Gemini, Anthropic Claude, Mistral ja OpenAI ChatGPT. Mistrali päringud lähevad Euroopa Liidu serverisse, seega jäävad andmed EL-i. Teenuse ja mudeli saab valida otse kirjelduse vaates, nii on erinevate teenuste teksti lihtne võrrelda. Iga teenuse jaoks on vaja oma API võtit.
+
+- Kirjeldused salvestuvad. Iga uus kirjeldus lisandub eelmiste juurde ja vanu üle ei kirjutata. Kirjelduse juures on näha teenus, mudel ja kuupäev.
+- Saada MuISi. Kirjelduse saab ühe nupuga panna avatud MuISi lehe kirjelduse väljale. Salvestamine jääb sinu teha. Enne kontrollitakse, et MuISis on avatud sama kirje.
+- Laiendatud otsing. AI otsib veebist kujutatu kohta taustainfot ja näitab paar lauset koos allikalinkidega. Mistralis seda praegu ei ole.
+- Pildita museaalid. Kui museaalil pilti ei ole, koostatakse kirjeldus olemasoleva teksti põhjal ja sellest antakse märku.
+- Oma täpsustused. Seadetes saad lisada AI-le oma juhised, näiteks soovitud stiili või pikkuse.
+- Kasutusõiguste kontroll. Kui museaal on autoriõigusega kaitstud või mitteavalik, ei saadeta AI-le midagi ja kuvatakse hoiatus.
+
+## Väiksemad muudatused
+- Kiirem avamine. Kogude nimekiri, olemuse sõnastik ja muud MuISi loendid salvestatakse ning neid ei küsita igal avamisel uuesti. Kui MuISi on lisatud uus kogu, saab salvestatud koopia tühjendada Seadetes.
+- Sülemi nimekirja printimine tavaprinteriga on nüüd olemas ka MuIS2 versioonis.
+- Kasutajaliides on ühtlasem: nupud on kompaktsemad, veateated on ühesugused ja ülemisel ribal on abi link.
+
+## Kuidas uuendada
+Chrome uuendab laienduse ise. Kui abilist veel pole, saad selle [Chrome'i veebipoest](https://chromewebstore.google.com/detail/muisi-abiline/kleelekglmpmkkaiahgabjfgbplncncg). Galerii ja duplikaatide otsingu kohta ootame tagasisidet, sest neid pole veel palju päris kogudega proovitud.
